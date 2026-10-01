@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const settings=JSON.parse(readFileSync(new URL('../deployment.settings.json',import.meta.url),'utf8'));
+const url=new URL(settings.nativeAppUrl);
+if(url.protocol!=='https:'||url.username||url.password||url.hostname.endsWith('example.com'))throw new Error('Set nativeAppUrl to your real HTTPS CRM address.');
+if(!/^[a-zA-Z][\w]*(?:\.[a-zA-Z][\w]*){2,}$/.test(settings.nativeIdentifier)||settings.nativeIdentifier==='com.example.folio')throw new Error('Set a unique nativeIdentifier that you control, such as com.yourcompany.folio.');
+if(typeof settings.nativeAppName!=='string'||!settings.nativeAppName.trim())throw new Error('Set nativeAppName.');
+const target=new URL('../native/src-tauri/tauri.conf.json',import.meta.url);
+const config=JSON.parse(readFileSync(target,'utf8'));
+config.app.windows[0].url=url.href;config.app.windows[0].title=settings.nativeAppName;
+config.identifier=settings.nativeIdentifier;config.productName=settings.nativeAppName;
+writeFileSync(target,JSON.stringify(config,null,2)+'\n');
+console.log('Native app configured for '+url.origin+'.');

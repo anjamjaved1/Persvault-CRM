@@ -1,0 +1,16 @@
+{
+  "note": "Per-file manifests are embedded in each release archive.",
+  "archives": [
+    {
+      "path": "releases/0.2.0/Persvault-Source-0.2.0.zip",
+      "sha256": "27d777d4f2c32df992d4de18edb884c68270761e2595257da9ac13d8f31feb63",
+      "bytes": 796418
+    },
+    {
+      "path": "releases/0.2.0/Persvault-Web-0.2.0.zip",
+      "sha256": "d0ccaaee1c94ad0170aa498503213913e5100c5f0195685317435b561e337efe",
+      "bytes": 1924713
+    }
+  ],
+  "version": "0.2.0"
+}

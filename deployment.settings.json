@@ -1,0 +1,10 @@
+{
+  "workerName": "folio-crm",
+  "databaseName": "folio-crm-db",
+  "documentBucketName": "persvault-documents",
+  "databaseId": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+  "customDomain": "crm.example.com",
+  "nativeAppUrl": "https://crm.example.com",
+  "nativeIdentifier": "com.example.folio",
+  "nativeAppName": "Persvault"
+}

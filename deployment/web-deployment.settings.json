@@ -1,0 +1,8 @@
+{
+  "workerName": "persvault-crm",
+  "databaseName": "persvault-crm-db",
+  "databaseId": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+  "documentBucketName": "persvault-documents",
+  "customDomain": "",
+  "accountId": ""
+}
